@@ -1,0 +1,42 @@
+name: gradientpad
+description: A Flutter gradient editor with draggable color stops, opacity, interpolation controls and precise keyboard editing.
+version: 0.1.0
+homepage: https://github.com/focale-editor/gradientpad
+repository: https://github.com/focale-editor/gradientpad
+
+topics:
+  - color
+  - gradient
+  - editor
+  - widgets
+  - design
+
+screenshots:
+  - description: 'GradientPad package illustration. A gradient strip with independently movable stops.'
+    path: screenshots/overview.png
+  - description: 'A four-stop gradient with opacity, midpoint and smoothing controls.'
+    path: screenshots/example.png
+
+environment:
+  sdk: '>=3.13.0 <4.0.0'
+  flutter: '>=3.47.0'
+
+dependencies:
+  equatable: ^3.0.0
+  flutter:
+    sdk: flutter
+  material_ui: ^1.13.0
+  meta: ^1.19.0
+
+dev_dependencies:
+  checks: ^0.4.0
+  flutter_test:
+    sdk: flutter
+  flutter_lints: ^6.0.0
+  release: ^0.2.0
+
+release:
+  changelog:
+    header: '# 📰 GradientPad changelog'
+    defaultIgnoredTypes: ['test']
+    defaultIgnoredScopes: ['repo', 'docs', 'version', 'deps', 'tools']
