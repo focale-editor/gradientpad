@@ -533,11 +533,6 @@ mixin GradientSampler {
   /// Effective smoothness in the unit interval.
   double get smoothness;
 
-  /// Interpolates one additional process channel along the colour ramp.
-  @protected
-  double mixChannel(int index, double balanced, double eased, double Function(int stop) value) =>
-      _bends ? _smoothedSpline(stops.length, index, balanced, smoothness, (stop) => stops[stop].position, value) : _lerp(value(index), value(index + 1), eased);
-
   /// Caches converted channel values only while their gradient is alive.
   static final Expando<GradientRgbStops> _cache = Expando();
 
@@ -554,6 +549,11 @@ mixin GradientSampler {
   /// 8-bit sample: opacity enters the method's space as an sRGB grey level,
   /// and the interpolated linear-light value leaves as its 0.65 power.
   static const double _opacityResponse = 0.65;
+
+  /// Interpolates one additional process channel along the colour ramp.
+  @protected
+  double mixChannel(int index, double balanced, double eased, double Function(int stop) value) =>
+      _bends ? _smoothedSpline(stops.length, index, balanced, smoothness, (stop) => stops[stop].position, value) : _lerp(value(index), value(index + 1), eased);
 
   /// Returns the absolute position of the segment balance after [index].
   double midpointPosition(int index) {
