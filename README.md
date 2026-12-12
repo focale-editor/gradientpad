@@ -4,31 +4,35 @@
 
 # GradientPad
 
-GradientPad edits gradients in Flutter with a sampled preview and precise control over each color stop. The immutable ramp model can also drive custom painters.
+GradientPad is a gradient editor for Flutter. Users click the strip to add a color stop, drag stops and midpoints, and set exact colors, positions and opacity.
+
+The `ColorGradient` model can also be used on its own. It interpolates in perceptual OKLab, linear light or encoded RGB, and samples colors for your own painters or shaders. Color pickers are left to your application, which can supply its own through `colorBuilder`.
 
 ![A four-stop gradient with opacity, midpoint and smoothing controls.](screenshots/example.png)
 
 ## Supported features
 
-- Perceptual OKLab, linear light, encoded RGB, classic, smooth and striped interpolation.
-- Movable stops, midpoints, smoothing, alpha, hex colors and reversal.
-- Separate opacity knots, coincident stops and left-hand sampling at hard edges.
-- JSON round trips, customizable captions and a host-provided color selector.
+- Perceptual OKLab, linear light and encoded RGB interpolation, plus classic, smooth and striped ramps.
+- Movable stops and midpoints, smoothing, alpha, hexadecimal colors and reversal.
+- An independent opacity ramp, coincident stops for hard edges and sampling on either side of an edge.
+- JSON serialization, customizable labels and a host-provided color selector.
 
-## Getting started
+## Installation
+
+Add GradientPad to a Flutter project, together with `material_ui`, which provides the widgets used below:
 
 ```sh
 flutter pub add gradientpad material_ui
 ```
 
+## Usage
+
+Keep the gradient in a `State` object and pass the updated value back from `onChanged`:
+
 ```dart
 import 'package:gradientpad/gradientpad.dart';
 import 'package:material_ui/material_ui.dart';
-```
 
-In a stateful widget, place the following members in the `State` class. The example uses a `MaterialApp` and a `Scaffold`.
-
-```dart
 ColorGradient ramp = ColorGradient.blackToWhite;
 
 @override
@@ -38,11 +42,16 @@ Widget build(BuildContext context) => GradientEditor(
 );
 ```
 
-See the [usage guide](docs/usage.md) for details and limits.
+The editor keeps no copy of the gradient, so always pass it the latest value. Use `onChangeEnd` to record an undo step, and `ramp.sample(position)` to read a packed ARGB color anywhere along the gradient.
 
-## Example
+## More documentation
 
-Run the [example](example/lib/main.dart) from a local checkout.
+- [Usage guide](docs/usage.md): stop editing, opacity, rendering and color-managed ramps.
+- [API reference](https://pub.dev/documentation/gradientpad/latest/)
+
+## Example and development
+
+The [example](example/lib/main.dart) edits a four-stop gradient. Run it from a local checkout:
 
 ```sh
 cd example
